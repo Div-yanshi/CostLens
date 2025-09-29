@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CostLens — One‑Page Shopping Aggregator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="container">
+      <h1>🪞 CostLens</h1>
+      <p class="subtitle">Search once. See prices, ratings, and shops side‑by‑side.</p>
+    </header>
+
+    <main class="container">
+      <section class="controls">
+        <input id="searchInput" type="text" placeholder="Try: smartphone, headphones, shoes…" />
+        <button id="searchBtn">Search</button>
+
+        <div class="row">
+          <label>
+            Sort by:
+            <select id="sortSelect">
+              <option value="">Relevance (default)</option>
+              <option value="price_asc">Price: Low → High</option>
+              <option value="price_desc">Price: High → Low</option>
+              <option value="rating_desc">Rating: High → Low</option>
+              <option value="reviews_desc">Reviews: High → Low</option>
+            </select>
+          </label>
+
+          <label>
+            Min rating:
+            <input id="minRating" type="number" step="0.1" min="0" max="5" placeholder="e.g. 4.0" />
+          </label>
+
+          <label>
+            Max price:
+            <input id="maxPrice" type="number" step="0.01" min="0" placeholder="e.g. 20000" />
+          </label>
+
+          <button id="applyBtn" class="secondary">Apply</button>
+        </div>
+      </section>
+
+      <section id="meta" class="meta"></section>
+      <section id="results" class="grid"></section>
+      <section id="empty" class="empty hidden">No results yet. Try a different keyword.</section>
+      <section id="loading" class="loading hidden">Loading…</section>
+      <footer class="fineprint">
+        <p>Powered by <a href="https://serpapi.com" target="_blank" rel="noreferrer">SerpAPI Google Shopping</a>. Results update in real time.</p>
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
